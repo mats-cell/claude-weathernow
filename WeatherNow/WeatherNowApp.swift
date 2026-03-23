@@ -1,17 +1,15 @@
-//
-//  WeatherNowApp.swift
-//  WeatherNow
-//
-//  Created by Mats Landegren on 2026-03-18.
-//
-
 import SwiftUI
 
 @main
 struct WeatherNowApp: App {
+    @State private var viewModel = WeatherViewModel()
+    @State private var favoritesStore = FavoritesStore()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(viewModel)
+                .environment(favoritesStore)
         }
     }
 }
